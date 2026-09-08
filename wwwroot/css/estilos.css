@@ -1,0 +1,32 @@
+/* Botón flotante: se despega del flujo de la página y queda fijo en pantalla */
+.btn-nuevo-flotante {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1030;
+
+    background-color: #212529;
+    color: #fff;
+    border: none;
+    border-radius: 0.375rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+.btn-nuevo-flotante:hover {
+    background-color: #0b5ed7;
+}
+
+.titulo-vista {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Todas las celdas numéricas de la tabla del informe, alineadas a la derecha */
+#tablaProducto th:not(:first-child),
+#tablaProducto td:not(:first-child) {
+    text-align: right !important;
+}

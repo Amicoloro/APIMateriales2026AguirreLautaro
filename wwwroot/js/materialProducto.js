@@ -1,4 +1,4 @@
-const API = "/api/"; // URL base de la API
+
 
 const modalComposicion = new bootstrap.Modal(document.getElementById("modal-composicion"));
 

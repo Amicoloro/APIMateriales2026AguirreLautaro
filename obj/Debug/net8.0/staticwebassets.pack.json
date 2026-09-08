@@ -1,32 +1,68 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\app.js",
-      "PackagePath": "staticwebassets\\app.js"
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\css\\estilos.css",
+      "PackagePath": "staticwebassets\\css\\estilos.css"
     },
     {
       "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\index.html",
       "PackagePath": "staticwebassets\\index.html"
     },
     {
-      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\material.js",
-      "PackagePath": "staticwebassets\\material.js"
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\app.js",
+      "PackagePath": "staticwebassets\\js\\app.js"
     },
     {
-      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\materialProducto.js",
-      "PackagePath": "staticwebassets\\materialProducto.js"
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\informeMaterialesPorProducto.js",
+      "PackagePath": "staticwebassets\\js\\informeMaterialesPorProducto.js"
     },
     {
-      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\producto.js",
-      "PackagePath": "staticwebassets\\producto.js"
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\jspdf.plugin.autotable.min-5.0.2.js",
+      "PackagePath": "staticwebassets\\js\\jspdf.plugin.autotable.min-5.0.2.js"
     },
     {
-      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\rubro.js",
-      "PackagePath": "staticwebassets\\rubro.js"
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\jspdf.umd.min-2.5.1.js",
+      "PackagePath": "staticwebassets\\js\\jspdf.umd.min-2.5.1.js"
     },
     {
-      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\validaciones.js",
-      "PackagePath": "staticwebassets\\validaciones.js"
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\material.js",
+      "PackagePath": "staticwebassets\\js\\material.js"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\materialProducto.js",
+      "PackagePath": "staticwebassets\\js\\materialProducto.js"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\pdf.js",
+      "PackagePath": "staticwebassets\\js\\pdf.js"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\producto.js",
+      "PackagePath": "staticwebassets\\js\\producto.js"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\rubro.js",
+      "PackagePath": "staticwebassets\\js\\rubro.js"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\js\\validaciones.js",
+      "PackagePath": "staticwebassets\\js\\validaciones.js"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\paginas\\informes\\informeMaterialesPorProducto.html",
+      "PackagePath": "staticwebassets\\paginas\\informes\\informeMaterialesPorProducto.html"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\paginas\\materiales\\materiales.html",
+      "PackagePath": "staticwebassets\\paginas\\materiales\\materiales.html"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\paginas\\productos\\productos.html",
+      "PackagePath": "staticwebassets\\paginas\\productos\\productos.html"
+    },
+    {
+      "Id": "C:\\Users\\lauti\\OneDrive\\Escritorio\\APIMateriales2026AguirreLautaro - copia\\APIMateriales2026AguirreLautaro\\wwwroot\\paginas\\rubros\\rubros.html",
+      "PackagePath": "staticwebassets\\paginas\\rubros\\rubros.html"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.APIMateriales2026AguirreLautaro.Microsoft.AspNetCore.StaticWebAssets.props",

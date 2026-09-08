@@ -1,4 +1,4 @@
-const API = "/api/"; // URL base de la API
+
 
 //RUBROS--trae los diferentes rubros
 async function getRubros() {
@@ -25,10 +25,7 @@ async function getRubros() {
     });
 }
 
-// Al abrir la página, carga los datos
-getRubros();
-// Al abrir la página, carga los datos
-// getProductos();
+
 
 //referencia al modal en este caso modal-rubro
 const modalRubro = new bootstrap.Modal(document.getElementById("modal-rubro"));
@@ -106,5 +103,5 @@ function eliminarRubro(id) {
     });
 }
 
-// Recargar los datos cada vez que se abre una pestaña
-document.getElementById("tab-rubros").addEventListener("shown.bs.tab", getRubros);
+// Carga inicial y recarga al entrar a la pestaña
+getRubros();

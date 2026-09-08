@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("APIMateriales2026AguirreLautaro")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e28a926d0d885a781f5ac0c9b42d1a70b6a174a1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f2c6d2ef2ce3454b32e31dc630b28eb77aba5db0")]
 [assembly: System.Reflection.AssemblyProductAttribute("APIMateriales2026AguirreLautaro")]
 [assembly: System.Reflection.AssemblyTitleAttribute("APIMateriales2026AguirreLautaro")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

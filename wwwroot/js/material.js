@@ -1,4 +1,4 @@
-const API = "/api/"; // URL base de la API
+
 
 //MATERIALES 
 const modalMaterial = new bootstrap.Modal(document.getElementById("modal-material"));// referencia al modal en este caso modal-material
@@ -16,12 +16,12 @@ async function getMateriales() {
                 <td>${material.materialID}</td>
                 <td>${material.descripcion ?? ""}</td>
                 <td>${material.rubro?.descripcion ?? "-"}</td>
-                <td>$${material.precioCosto}</td>
+                <td class="text-end">$${material.precioCosto.toFixed(2)}</td>
                 <td>
-                    <button class="btn btn-sm btn-warning" onclick="editarMaterial(${material.materialID})">
+                    <button class="btn btn-sm btn-warning text-end" onclick="editarMaterial(${material.materialID})">
                         <i class="bi bi-pencil"></i>
                     </button>
-                    <button class="btn btn-sm btn-danger" onclick="eliminarMaterial(${material.materialID})">
+                    <button class="btn btn-sm btn-danger text-end" onclick="eliminarMaterial(${material.materialID})">
                         <i class="bi bi-trash"></i>
                     </button>
                 </td>
@@ -117,4 +117,4 @@ function eliminarMaterial(id) {
     });
 }
 // Recargar los datos cada vez que se abre una pestaña
-document.getElementById("tab-materiales").addEventListener("shown.bs.tab", getMateriales);
+getMateriales();
