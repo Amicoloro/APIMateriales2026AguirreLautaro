@@ -77,6 +77,22 @@ public class MaterialesController : ControllerBase
         if (id != material.MaterialID)
         {
             return BadRequest();
+            
+        }
+
+         if (material.PrecioCosto <= 0)
+        {
+            return BadRequest("El precio debe ser mayor a cero.");
+        }
+
+        // 1. Buscamos el material original incluyendo o sin incluir cosas, pero necesitamos su precio anterior
+        var materialOriginal = await _context.Materiales
+            .Where(m => m.MaterialID == id)
+            .SingleOrDefaultAsync();
+
+        if (materialOriginal == null)
+        {
+            return NotFound();
         }
 
         // Validar que la descripción no esté vacía
@@ -84,11 +100,8 @@ public class MaterialesController : ControllerBase
         {
             return BadRequest("El nombre del material no puede estar vacío.");
         }
-
-        if (material.PrecioCosto <= 0)
-        {
-            return BadRequest("El precio debe ser mayor a cero.");
-        }
+        // Normalizamos la descripción para evitar problemas de mayúsculas/minúsculas y espacios
+        material.Descripcion = material.Descripcion?.Trim().ToUpper();
 
         bool existe = await _context.Materiales.AnyAsync(m => m.Descripcion == material.Descripcion && !m.Eliminado && m.MaterialID != id);
         if (existe)
@@ -96,11 +109,18 @@ public class MaterialesController : ControllerBase
             return BadRequest("Ya existe un material con la misma descripción.");
         }
 
-        _context.Entry(material).State = EntityState.Modified;
+         // Actualizamos las propiedades del material original
+        materialOriginal.RubroID = material.RubroID;
+        materialOriginal.Descripcion = material.Descripcion;
+        materialOriginal.PrecioCosto = material.PrecioCosto;
+
 
         try
         {
+            // Guardamos el material y después recalculamos los productos que lo usan.
             await _context.SaveChangesAsync();
+
+            await RecalcularProductosMateriales(material.MaterialID, material.PrecioCosto);
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -108,10 +128,69 @@ public class MaterialesController : ControllerBase
             {
                 return NotFound();
             }
-            throw;
+            else
+            {
+                throw;
+            }
         }
 
-        return NoContent();
+         return Ok(new { message = "Material actualizado y precios recalculados correctamente." });
+    }
+
+
+    [NonAction]
+    public async Task RecalcularProductosMateriales(int MaterialID, decimal PrecioCosto)
+    {
+        // Buscamos todos los productos afectados por ese material
+        var productosMaterial = await _context.MaterialesProductos
+            .Where(cp => cp.MaterialID == MaterialID)
+            .ToListAsync();
+
+        foreach (var productoMaterial in productosMaterial)
+        {
+            productoMaterial.PrecioCostoUnitario = PrecioCosto;
+
+            productoMaterial.SubTotal = PrecioCosto * productoMaterial.Cantidad;
+
+        }
+        await _context.SaveChangesAsync();
+
+        var productosIDActualizar = await _context.MaterialesProductos
+            .Where(cp => cp.MaterialID == MaterialID)
+            .Select(p => p.ProductoID)
+            .ToListAsync();
+
+        foreach (var productoIDActualizar in productosIDActualizar)
+        {
+            decimal Importe = await RecalcularCostoProducto(productoIDActualizar);
+        }
+
+
+    }
+
+    [NonAction]
+    public async Task<decimal> RecalcularCostoProducto(int ProductoID)
+    {
+        // 1. Recalcular el nuevo costo total del producto
+        var totalCostoProducto = (await _context.MaterialesProductos
+            .Where(mp => mp.ProductoID == ProductoID)
+            .SumAsync(mp => (decimal?)mp.SubTotal)) ?? 0; // Si no quedan materiales, devuelve 0
+
+        // 2. Actualizar el costo del producto principal
+        var producto = await _context.Productos
+        .Where(p => p.ProductoID == ProductoID)
+        .SingleOrDefaultAsync();
+        if (producto != null)
+        {
+            producto.CostoTotal = totalCostoProducto;
+            //     // Mantener el porcentaje de ganancia existente
+            producto.PrecioVenta = producto.CostoTotal + (producto.CostoTotal * producto.PorcentajeGanancia / 100);
+
+            await _context.SaveChangesAsync();
+        }
+
+        return totalCostoProducto;
+
     }
 
     // DELETE: api/Materiales/5 borrado lógico
