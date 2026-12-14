@@ -88,7 +88,7 @@ public class ProductosController : ControllerBase
         {
             return BadRequest("Ese material ya forma parte de la composición.");
         }
-     // Obtener el precio de costo unitario del material
+        // Obtener el precio de costo unitario del material
         materialProducto.PrecioCostoUnitario = await _context.Materiales
         .Where(m => m.MaterialID == materialProducto.MaterialID)
         .Select(m => m.PrecioCosto)
@@ -105,7 +105,7 @@ public class ProductosController : ControllerBase
         .Where(m => m.ProductoID == materialProducto.ProductoID)
         .ToListAsync();
 
-       // Recalcula costo total y precio de venta del producto
+        // Recalcula costo total y precio de venta del producto
         await RecalcularCostoProducto(materialProducto.ProductoID);
 
 
@@ -134,7 +134,7 @@ public class ProductosController : ControllerBase
 
         _context.Entry(producto).State = EntityState.Modified;
         _context.Entry(producto).Property(p => p.CostoTotal).IsModified = false;
-       
+
         try
         {
             await _context.SaveChangesAsync();
@@ -153,8 +153,8 @@ public class ProductosController : ControllerBase
         return NoContent();
     }
 
-   
-     [NonAction]
+
+    [NonAction]
     public async Task<decimal> RecalcularCostoProducto(int ProductoID)
     {
         // 1. Recalcular el nuevo costo total del producto
@@ -191,6 +191,15 @@ public class ProductosController : ControllerBase
             return NotFound();
         }
 
+        // 1. Traer las filas de composición de este producto
+        var composicion = await _context.MaterialesProductos
+            .Where(mp => mp.ProductoID == id)
+            .ToListAsync();
+
+        // 2. Borrarlas físicamente
+        _context.MaterialesProductos.RemoveRange(composicion);
+
+        // 3. Borrado lógico del producto (esto ya lo tenés)
         producto.Eliminado = true;
         await _context.SaveChangesAsync();
 

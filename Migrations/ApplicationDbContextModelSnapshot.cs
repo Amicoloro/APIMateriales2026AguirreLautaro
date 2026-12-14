@@ -81,6 +81,65 @@ namespace APIMateriales2026AguirreLautaro.Migrations
                     b.ToTable("MaterialesProductos");
                 });
 
+            modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.OrdenProduccion", b =>
+                {
+                    b.Property<int>("OrdenProduccionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrdenProduccionID"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("CostoEstimado")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("FechaProduccion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductoID")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrdenProduccionID");
+
+                    b.HasIndex("ProductoID");
+
+                    b.ToTable("OrdenesProduccion");
+                });
+
+            modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.OrdenProduccionDetalle", b =>
+                {
+                    b.Property<int>("OrdenProduccionDetalleID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrdenProduccionDetalleID"));
+
+                    b.Property<int>("CantidadNecesaria")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaterialID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrdenProduccionID")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PrecioCostoUnitario")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("SubTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("OrdenProduccionDetalleID");
+
+                    b.HasIndex("MaterialID");
+
+                    b.HasIndex("OrdenProduccionID");
+
+                    b.ToTable("OrdenesProduccionDetalles");
+                });
+
             modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.Producto", b =>
                 {
                     b.Property<int>("ProductoID")
@@ -359,6 +418,36 @@ namespace APIMateriales2026AguirreLautaro.Migrations
                     b.Navigation("Producto");
                 });
 
+            modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.OrdenProduccion", b =>
+                {
+                    b.HasOne("APIMateriales2026AguirreLautaro.Models.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+                });
+
+            modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.OrdenProduccionDetalle", b =>
+                {
+                    b.HasOne("APIMateriales2026AguirreLautaro.Models.Material", "Material")
+                        .WithMany()
+                        .HasForeignKey("MaterialID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIMateriales2026AguirreLautaro.Models.OrdenProduccion", "OrdenProduccion")
+                        .WithMany("Detalles")
+                        .HasForeignKey("OrdenProduccionID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Material");
+
+                    b.Navigation("OrdenProduccion");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -413,6 +502,11 @@ namespace APIMateriales2026AguirreLautaro.Migrations
             modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.Material", b =>
                 {
                     b.Navigation("Productos");
+                });
+
+            modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.OrdenProduccion", b =>
+                {
+                    b.Navigation("Detalles");
                 });
 
             modelBuilder.Entity("APIMateriales2026AguirreLautaro.Models.Producto", b =>
