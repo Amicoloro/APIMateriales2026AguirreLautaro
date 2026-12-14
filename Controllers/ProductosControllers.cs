@@ -105,14 +105,9 @@ public class ProductosController : ControllerBase
         .Where(m => m.ProductoID == materialProducto.ProductoID)
         .ToListAsync();
 
-        // Actualizar el costo total del producto (suma de los subtotales)
-        var producto = await _context.Productos
-        .FindAsync(materialProducto.ProductoID);
+       // Recalcula costo total y precio de venta del producto
+        await RecalcularCostoProducto(materialProducto.ProductoID);
 
-        producto.CostoTotal = materialesProductos
-        .Sum(m => m.SubTotal);
-
-        await _context.SaveChangesAsync();
 
         return Ok(materialesProductos);
     }
@@ -157,6 +152,34 @@ public class ProductosController : ControllerBase
 
         return NoContent();
     }
+
+   
+     [NonAction]
+    public async Task<decimal> RecalcularCostoProducto(int ProductoID)
+    {
+        // 1. Recalcular el nuevo costo total del producto
+        var totalCostoProducto = (await _context.MaterialesProductos
+            .Where(mp => mp.ProductoID == ProductoID)
+            .SumAsync(mp => (decimal?)mp.SubTotal)) ?? 0; // Si no quedan materiales, devuelve 0
+
+        // 2. Actualizar el costo del producto principal
+        var producto = await _context.Productos
+        .Where(p => p.ProductoID == ProductoID)
+        .SingleOrDefaultAsync();
+        if (producto != null)
+        {
+            producto.CostoTotal = totalCostoProducto;
+            //     // Mantener el porcentaje de ganancia existente
+            producto.PrecioVenta = producto.CostoTotal + (producto.CostoTotal * producto.PorcentajeGanancia / 100);
+
+            await _context.SaveChangesAsync();
+        }
+
+        return totalCostoProducto;
+
+    }
+
+
 
     //DELETE: api/Productos/5
     [HttpDelete("{id}")]
