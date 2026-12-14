@@ -203,9 +203,17 @@ public class MaterialesController : ControllerBase
             return NotFound();
         }
 
-        material.Eliminado = true;
-        await _context.SaveChangesAsync();
-
+        var componeProducto = await _context.MaterialesProductos
+           .AnyAsync(mp => mp.MaterialID == id && !mp.Producto.Eliminado);
+        if (componeProducto == false)
+        {
+            material.Eliminado = true;
+            await _context.SaveChangesAsync();
+        }
+        else
+        {
+            return Conflict("No se puede eliminar el material porque está asociado a un producto.");
+        }
         return NoContent();
     }
 

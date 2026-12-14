@@ -23,3 +23,14 @@ document.getElementById("btn-confirmar-eliminar").addEventListener("click", asyn
     modalConfirmar.hide();
     if (accionConfirmada) await accionConfirmada();
 });
+
+function mostrarAlerta(idAlerta, mensaje) {
+    const alerta = document.getElementById(idAlerta);
+    alerta.textContent = mensaje;
+    alerta.classList.remove("d-none");
+
+    // Se oculta solo después de 4 segundos
+    setTimeout(() => {
+        alerta.classList.add("d-none");
+    }, 4000);
+}

@@ -47,6 +47,8 @@ document.getElementById("btn-nuevo-material").addEventListener("click", async ()
     document.getElementById("material-descripcion").value = "";
     document.getElementById("material-precio").value = "";
     document.getElementById("titulo-modal-material").textContent = "Nuevo Material";
+    limpiarError("material-descripcion");
+    limpiarError("material-precio");
     modalMaterial.show();
 });
 
@@ -60,6 +62,8 @@ async function editarMaterial(id) {
     document.getElementById("material-rubro").value = material.rubroID;   // preselecciona su rubro
     document.getElementById("material-precio").value = material.precioCosto;
     document.getElementById("titulo-modal-material").textContent = "Editar Material";
+    limpiarError("material-descripcion");
+    limpiarError("material-precio");
     modalMaterial.show();
 }
 
@@ -112,7 +116,11 @@ document.getElementById("btn-guardar-material").addEventListener("click", async 
 
 function eliminarMaterial(id) {
     confirmarEliminar("¿Está seguro de eliminar este material?", async () => {
-        await fetch(`${API}Materiales/${id}`, { method: "DELETE" });
+        const response = await fetch(`${API}Materiales/${id}`, { method: "DELETE" });
+        if (!response.ok) {
+            const mensaje = await response.text();
+            mostrarAlerta("alerta-error-materiales", mensaje.replaceAll('"', ''));
+        }
         getMateriales();
     });
 }
